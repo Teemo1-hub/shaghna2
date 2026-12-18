@@ -1,4 +1,4 @@
-const C = 'shaghna-cache-20261218-0605';
+const C = 'shaghna-cache-20261218-0618';
 const A = ['./', './index.html', './data.json', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon.ico', './favicon-32.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(C).then((c) => Promise.all(A.map((u) => c.add(u).catch(() => null)))).then(() => self.skipWaiting()));

@@ -89,6 +89,7 @@ footer a{color:#a78bfa;text-decoration:none;display:inline-flex;align-items:cent
 .st.ok{color:#8fe0b0;border-color:#2f6f4f;background:#14261d}
 .st.no{color:#e6c98a;border-color:#6b5626;background:#241f12}
 .st.off{color:#f0a3a3;border-color:#7a3a3a;background:#2a1618}
+.st.gone{color:#b9c6d6;border-color:#3a4757;background:#161d26}
 @keyframes shaghnaflash{0%{background:#2b2238}70%{background:#1f1a27}100%{background:transparent}}
 </style>
 </head>
@@ -140,7 +141,7 @@ footer a{color:#a78bfa;text-decoration:none;display:inline-flex;align-items:cent
 </div>
 
 <script>
-var DATA_VERSION = "20261218-0605";
+var DATA_VERSION = "20261218-0618";
 const statusLabel = {
     active: 'شغال عليه',
     you: 'مستني ردك',
@@ -417,8 +418,8 @@ const sections = [
         ],
     },
 ];
-var TOOLS = {"checkedAt": "18 ديسمبر 2026، 6:00 صباحًا", "groups": [{"label": "حسابات بنتحقق منها", "items": [{"name": "شات التطبيق", "use": "اللي بتكلمني منه دلوقتي", "state": "ok", "note": "متحقق دلوقتي"}, {"name": "جوجل — جيميلك الشخصي", "use": "الإيميل والدرايف والكيلندر والملفات", "state": "ok", "note": "abdooteemo054@gmail.com · متحقق دلوقتي"}, {"name": "جوجل شوت", "use": "شيتات الحساب والمنيو", "state": "ok", "note": "shotcafe21@gmail.com · شيتس بس مش الجيميل · متحقق دلوقتي"}, {"name": "جيت هاب", "use": "نشر التطبيقات على النت", "state": "ok", "note": "Teemo1-hub · قراية بس + توكن للنشر · متحقق دلوقتي"}, {"name": "إنستجرام — كوفورا", "use": "حساب @coffora.coffee", "state": "ok", "note": "مفتوح دلوقتي في المتصفح · متحقق دلوقتي"}, {"name": "إنستجرام — شوت", "use": "حساب @shot.coffee.more", "state": "no", "note": "مش مفتوح دلوقتي · قولي في الشات وأبعتلك لينك دخول"}, {"name": "تيك توك — شوت", "use": "@shot.coffee.more (SHOT | Coffee & More)", "state": "ok", "note": "مفتوح دلوقتي في المتصفح · متحقق 18 ديسمبر · @shot.cafe1 مش موجود خالص"}, {"name": "فيسبوك — صفحة Shot Café", "use": "الريلز والصفحة", "state": "ok", "note": "آخر تأكيد ١ ديسمبر · مابندخلش عليه أوتوماتيك عشان الحساب مايتقفلش"}, {"name": "واتساب", "use": "بنكلمك عليه", "state": "ok", "note": "آخر رسالة ١٤ ديسمبر"}, {"name": "لينك (الدفع)", "use": "الدفع أونلاين لو احتجنا", "state": "no", "note": "مش متفعّل · قولي لو عايز نفعّله وأبعتلك لينك"}]}, {"label": "أدوات المحتوى اللي جابها", "items": [{"name": "Google Flow", "use": "فيديوهات AI بحسابين: الشخصي وشوت", "state": "ok", "note": "آخر تأكيد ١٣ ديسمبر"}, {"name": "Leonardo.Ai", "use": "فيديوهات وصور", "state": "ok", "note": "الجيميل الشخصي · ١٢ ديسمبر"}, {"name": "Infinall", "use": "شات وصور وكتابة الكابشن", "state": "ok", "note": "١٢ ديسمبر"}, {"name": "Adobe Express", "use": "تصميم المنيو", "state": "ok", "note": "٩ ديسمبر"}, {"name": "Hugging Face", "use": "صور FLUX", "state": "ok", "note": "بتوكن · ٩ ديسمبر"}, {"name": "ComfyUI (كلاود)", "use": "صور", "state": "ok", "note": "٥ محاولات مجانية · ١١ ديسمبر"}, {"name": "Muse (موزي)", "use": "فيديوهات من ميتا", "state": "no", "note": "مصر في قائمة انتظار · ١٢ ديسمبر"}, {"name": "Remotion", "use": "موشن بالكود من عندنا", "state": "ok", "note": "مش حساب · آخر استخدام ١٣ ديسمبر"}, {"name": "Qishta prompts", "use": "مكتبة برومبتس", "state": "ok", "note": "موقع مفتوح، مش محتاج حساب"}]}, {"label": "مش مستخدمين", "items": [{"name": "Kling", "use": "فيديوهات", "state": "off", "note": "طلبنا حذف الحساب 12 ديسمبر — الحذف مش متأكد لسه"}, {"name": "WaveSpeed", "use": "فيديوهات", "state": "off", "note": "شلنا وصول جوجل 12 ديسمبر وطلبنا حذف الحساب — الحذف مش متأكد لسه"}]}]};
-var STATE_LABEL = { ok: 'مسجل', no: 'مش مسجل', off: 'واقف' };
+var TOOLS = {"checkedAt": "18 ديسمبر 2026، 6:00 صباحًا", "groups": [{"label": "حسابات بنتحقق منها", "items": [{"name": "شات التطبيق", "use": "اللي بتكلمني منه دلوقتي", "state": "ok", "note": "متحقق دلوقتي"}, {"name": "جوجل — جيميلك الشخصي", "use": "الإيميل والدرايف والكيلندر والملفات", "state": "ok", "note": "abdooteemo054@gmail.com · متحقق دلوقتي"}, {"name": "جوجل شوت", "use": "شيتات الحساب والمنيو", "state": "ok", "note": "shotcafe21@gmail.com · شيتس بس مش الجيميل · متحقق دلوقتي"}, {"name": "جيت هاب", "use": "نشر التطبيقات على النت", "state": "ok", "note": "Teemo1-hub · قراية بس + توكن للنشر · متحقق دلوقتي"}, {"name": "إنستجرام — كوفورا", "use": "حساب @coffora.coffee", "state": "ok", "note": "مفتوح دلوقتي في المتصفح · متحقق دلوقتي"}, {"name": "إنستجرام — شوت", "use": "حساب @shot.coffee.more", "state": "no", "note": "مش مفتوح دلوقتي · قولي في الشات وأبعتلك لينك دخول"}, {"name": "تيك توك — شوت", "use": "@shot.coffee.more (SHOT | Coffee & More)", "state": "ok", "note": "مفتوح دلوقتي في المتصفح · متحقق 18 ديسمبر · @shot.cafe1 مش موجود خالص"}, {"name": "فيسبوك — صفحة Shot Café", "use": "الريلز والصفحة", "state": "ok", "note": "آخر تأكيد ١ ديسمبر · مابندخلش عليه أوتوماتيك عشان الحساب مايتقفلش"}, {"name": "واتساب", "use": "بنكلمك عليه", "state": "ok", "note": "آخر رسالة ١٤ ديسمبر"}, {"name": "لينك (الدفع)", "use": "الدفع أونلاين لو احتجنا", "state": "no", "note": "مش متفعّل · قولي لو عايز نفعّله وأبعتلك لينك"}]}, {"label": "أدوات المحتوى اللي جابها", "items": [{"name": "Google Flow", "use": "فيديوهات AI بحسابين: الشخصي وشوت", "state": "ok", "note": "آخر تأكيد ١٣ ديسمبر"}, {"name": "Leonardo.Ai", "use": "فيديوهات وصور", "state": "ok", "note": "الجيميل الشخصي · ١٢ ديسمبر"}, {"name": "Infinall", "use": "شات وصور وكتابة الكابشن", "state": "ok", "note": "١٢ ديسمبر"}, {"name": "Adobe Express", "use": "تصميم المنيو", "state": "ok", "note": "٩ ديسمبر"}, {"name": "Hugging Face", "use": "صور FLUX", "state": "ok", "note": "بتوكن · ٩ ديسمبر"}, {"name": "ComfyUI (كلاود)", "use": "صور", "state": "ok", "note": "٥ محاولات مجانية · ١١ ديسمبر"}, {"name": "Muse (موزي)", "use": "فيديوهات من ميتا", "state": "no", "note": "مصر في قائمة انتظار · ١٢ ديسمبر"}, {"name": "Remotion", "use": "موشن بالكود من عندنا", "state": "ok", "note": "مش حساب · آخر استخدام ١٣ ديسمبر"}, {"name": "Qishta prompts", "use": "مكتبة برومبتس", "state": "ok", "note": "موقع مفتوح، مش محتاج حساب"}]}, {"label": "مش مستخدمين", "items": [{"name": "Kling", "use": "فيديوهات", "state": "gone", "note": "اتحذف من الموقع 18 ديسمبر · الموقع بقى صفحة دخول بس"}, {"name": "WaveSpeed", "use": "فيديوهات", "state": "gone", "note": "الحسابين اتحذفوا 18 ديسمبر والموقع أكد · وصول جوجل اتشال"}]}]};
+var STATE_LABEL = { ok: 'مسجل', no: 'مش مسجل', off: 'واقف', gone: 'اتحذف' };
 var LS_DATA = 'shaghnaapp.data.v1';
 var LS_DONE = 'shaghnaapp.done.v1';
 var LS_EDITS = 'shaghnaapp.edits.v1';
@@ -580,11 +581,11 @@ function renderTools() {
   head.className = 'toolhead';
   head.textContent = 'آخر فحص للحسابات: ' + TOOLS.checkedAt;
   list.appendChild(head);
-  var counts = { ok: 0, no: 0, off: 0 };
+  var counts = { ok: 0, no: 0, off: 0, gone: 0 };
   TOOLS.groups.forEach(function (g) { g.items.forEach(function (t) { if (counts[t.state] != null) counts[t.state]++; }); });
   var sum = document.createElement('div');
   sum.className = 'toolsum';
-  sum.textContent = 'مسجل ' + counts.ok + ' · مش مسجل ' + counts.no + ' · واقف ' + counts.off;
+  sum.textContent = 'مسجل ' + counts.ok + ' · مش مسجل ' + counts.no + ' · واقف ' + counts.off + (counts.gone ? ' · اتحذف ' + counts.gone : '');
   list.appendChild(sum);
   TOOLS.groups.forEach(function (g) {
     var h = document.createElement('div');
@@ -600,7 +601,7 @@ function renderTools() {
       nm.className = 'toolname';
       nm.textContent = t.name;
       var st = document.createElement('span');
-      st.className = 'st ' + (t.state === 'ok' ? 'ok' : t.state === 'off' ? 'off' : 'no');
+      st.className = 'st ' + (t.state === 'ok' ? 'ok' : t.state === 'off' ? 'off' : t.state === 'gone' ? 'gone' : 'no');
       st.textContent = STATE_LABEL[t.state] || STATE_LABEL.no;
       top.appendChild(nm);
       top.appendChild(st);
