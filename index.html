@@ -141,7 +141,7 @@ footer a{color:#a78bfa;text-decoration:none;display:inline-flex;align-items:cent
 </div>
 
 <script>
-var DATA_VERSION = "20261218-0618";
+var DATA_VERSION = "20261218-0619";
 const statusLabel = {
     active: 'شغال عليه',
     you: 'مستني ردك',
@@ -585,7 +585,12 @@ function renderTools() {
   TOOLS.groups.forEach(function (g) { g.items.forEach(function (t) { if (counts[t.state] != null) counts[t.state]++; }); });
   var sum = document.createElement('div');
   sum.className = 'toolsum';
-  sum.textContent = 'مسجل ' + counts.ok + ' · مش مسجل ' + counts.no + ' · واقف ' + counts.off + (counts.gone ? ' · اتحذف ' + counts.gone : '');
+  var parts = [];
+  if (counts.ok) parts.push('مسجل ' + counts.ok);
+  if (counts.no) parts.push('مش مسجل ' + counts.no);
+  if (counts.off) parts.push('واقف ' + counts.off);
+  if (counts.gone) parts.push('اتحذف ' + counts.gone);
+  sum.textContent = parts.join(' · ');
   list.appendChild(sum);
   TOOLS.groups.forEach(function (g) {
     var h = document.createElement('div');
