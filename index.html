@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شغلنا</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#141018">
+<meta name="application-name" content="شغلنا">
+<meta name="apple-mobile-web-app-title" content="شغلنا">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#141018;color:#fff}
+body{font-family:"Noto Kufi Arabic","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.6;padding-bottom:env(safe-area-inset-bottom)}
+.bar{position:sticky;top:0;z-index:5;background:#141018}
+header{background:#141018;padding:calc(14px + env(safe-area-inset-top)) 16px 10px}
+.hrow{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+h1{margin:0;font-size:24px;font-weight:900;letter-spacing:-.01em}
+.date{font-size:11px;color:#8d8598;white-space:nowrap}
+.hint{margin:6px 0 0;font-size:12px;color:#8d8598}
+.tabs{display:flex;gap:6px;padding:6px 16px 10px}
+.tab{flex:1;min-height:44px;border-radius:12px;border:1px solid #2e2836;background:transparent;color:#cfc8d8;font-family:inherit;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px}
+.tab[aria-pressed="true"]{background:#8b5cf6;border-color:#8b5cf6;color:#fff}
+.tab .n{font-weight:400;font-size:12px;opacity:.85;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px;border-bottom:1px solid #241f2b}
+.chips.hidden{display:none}
+.chip{padding:9px 13px;border-radius:999px;border:1px solid #2e2836;background:transparent;color:#cfc8d8;font-family:inherit;font-size:13px;line-height:1;min-height:36px}
+.chip[aria-pressed="true"]{background:#241f2b;border-color:#4a3f58;color:#fff;font-weight:700}
+main{padding:4px 16px 8px}
+.item{padding:15px 0;border-bottom:1px solid #241f2b;cursor:pointer}
+.item:active{background:#1b1622}
+.item:last-child{border-bottom:none}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.num{font-size:11px;color:#8d8598;font-variant-numeric:tabular-nums}
+.status{font-size:11px;line-height:1;padding:5px 9px;border-radius:999px;border:1px solid #3a3344;color:#cfc8d8}
+.status.is-active{color:#fff;border-color:#8b5cf6}
+.status.is-you,.status.is-approve{color:#fff;border-color:#b9b1c4}
+.status.is-outside{color:#cfc8d8}
+.status.is-parked{color:#7d7688;border-color:#2e2836}
+.status.is-done{color:#73a89a;border-color:#73a89a}
+.mine{font-size:11px;line-height:1;padding:5px 9px;border-radius:999px;border:1px solid #73a89a;color:#73a89a}
+.donetag{font-size:11px;line-height:1;padding:5px 9px;border-radius:999px;background:#8b5cf6;color:#fff}
+.editbtn{margin-inline-start:auto;width:44px;height:44px;border-radius:50%;border:1px solid #3a3344;background:transparent;color:#cfc8d8;display:flex;align-items:center;justify-content:center;padding:0}
+.editbtn:active{background:#241f2b}
+h2{margin:9px 0 0;font-size:15.5px;font-weight:700;line-height:1.5}
+p.detail{margin:4px 0 0;font-size:13px;color:#b7aec4;line-height:1.7}
+.empty{padding:44px 8px;color:#8d8598;font-size:14px;text-align:center;line-height:1.8}
+.addbtn{margin:18px 0 6px;width:100%;min-height:52px;border-radius:14px;border:1px dashed #4a3f58;background:transparent;color:#cfc8d8;font-family:inherit;font-size:15px;font-weight:700}
+.addbtn:active{background:#1b1622}
+.addbtn-top{margin:10px 16px 6px;width:calc(100% - 32px);border-style:solid;border-color:#3d3350;background:#1b1623;color:#e6e1ee}
+.addbtn-top.hidden{display:none}
+footer{padding:22px 16px 44px;font-size:12px;color:#8d8598;border-top:1px solid #241f2b;margin-top:8px}
+footer a{color:#a78bfa;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.sheet{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.6);display:flex;align-items:flex-end}
+.sheet[hidden]{display:none}
+.sheetbox{width:100%;max-height:92vh;overflow:auto;background:#1a1520;border-top-left-radius:20px;border-top-right-radius:20px;padding:18px 16px calc(20px + env(safe-area-inset-bottom));border-top:1px solid #2e2836}
+.sheetbox h3{margin:0 0 14px;font-size:17px;font-weight:900}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;color:#8d8598;margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;background:#141018;border:1px solid #3a3344;border-radius:12px;color:#fff;font-family:inherit;font-size:15px;padding:12px;line-height:1.6}
+.field textarea{min-height:96px;resize:vertical}
+.statgrid{display:flex;flex-wrap:wrap;gap:8px}
+.statgrid button{padding:11px 13px;border-radius:999px;border:1px solid #3a3344;background:transparent;color:#cfc8d8;font-family:inherit;font-size:13px;min-height:44px}
+.statgrid button[aria-pressed="true"]{background:#8b5cf6;border-color:#8b5cf6;color:#fff;font-weight:700}
+.actions{display:flex;gap:10px;margin-top:6px}
+.actions button{flex:1;min-height:52px;border-radius:14px;font-family:inherit;font-size:16px;font-weight:700;border:1px solid transparent}
+.save{background:#8b5cf6;color:#fff}
+.cancel{background:transparent;color:#cfc8d8;border-color:#3a3344}
+.quiet{width:100%;margin-top:14px;min-height:44px;background:none;border:none;color:#8d8598;font-family:inherit;font-size:13px;text-decoration:underline}
+.err{color:#ed313e;font-size:13px;margin:0 0 10px;min-height:18px}
+.item.flash{animation:shaghnaflash 1.8s ease-out}
+@keyframes shaghnaflash{0%{background:#2b2238}70%{background:#1f1a27}100%{background:transparent}}
+</style>
+</head>
+<body>
+<div class="bar">
+<header>
+  <div class="hrow"><h1>شغلنا</h1><span class="date">آخر تحديث: 18 ديسمبر 2026</span></div>
+  <p class="hint" id="hint"></p>
+</header>
+<div class="tabs" role="group" aria-label="الصفحات">
+  <button class="tab" type="button" data-view="open" aria-pressed="true">الشغل <span class="n" id="n-open"></span></button>
+  <button class="tab" type="button" data-view="done" aria-pressed="false">خلصوا <span class="n" id="n-done"></span></button>
+</div>
+<div class="chips" id="chips" role="group" aria-label="فلتر الحالة"></div>
+<button class="addbtn addbtn-top" id="addTop" type="button">+ بند جديد</button>
+</div>
+<main id="list"></main>
+<footer>
+  <a href="https://files.instinct.com/fwq1tc7bpajq" rel="noopener">الصفحة الكاملة بالتفاصيل (محتاجة نت)</a>
+</footer>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheetbox">
+    <h3 id="sheetTitle">تعديل البند</h3>
+    <p class="err" id="fErr"></p>
+    <div class="field" id="secField" hidden>
+      <label for="fSection">القسم</label>
+      <select id="fSection"></select>
+    </div>
+    <div class="field">
+      <label>الحالة</label>
+      <div class="statgrid" id="fStatus"></div>
+    </div>
+    <div class="field">
+      <label for="fName">الاسم</label>
+      <input id="fName" type="text" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="fDetail">التفاصيل</label>
+      <textarea id="fDetail"></textarea>
+    </div>
+    <div class="actions">
+      <button class="save" id="fSave" type="button">حفظ</button>
+      <button class="cancel" id="fCancel" type="button">إلغاء</button>
+    </div>
+    <button class="quiet" id="fExtra" type="button" hidden></button>
+  </div>
+</div>
+
+<script>
+var DATA_VERSION = "20261218-0251";
+const statusLabel = {
+    active: 'شغال عليه',
+    you: 'مستني ردك',
+    approve: 'مستني موافقتك',
+    outside: 'مستني برّه',
+    parked: 'واقف',
+    done: 'خلص',
+};
+const sections = [
+    {
+        label: 'شوت',
+        items: [
+            {
+                id: 'offer1-poster',
+                name: 'بوستر عرض 1 (أمريكانو بارد + كرواسون)',
+                status: 'active',
+                detail: 'وافقت على التعديلات: عنوان 5 COMBOS، صور أكبر، ورقم لكل عرض. البوستر بيتعمل دلوقتي.',
+            },
+            {
+                id: 'ig-location',
+                name: 'شوت يبان مكان تتعلّم عليه على إنستجرام',
+                status: 'outside',
+                detail: 'بجرّب البحث كل يوم، وهقولك النتيجة بعد كل فحص.',
+            },
+            {
+                id: 'cashier',
+                name: 'كاشير شوت',
+                status: 'active',
+                detail: 'البريفيو عجبك ووافقت على النشر. بيتظبط السعر والنشر على لينك.',
+            },
+            {
+                id: 'rent',
+                name: 'إيجار ديسمبر',
+                status: 'active',
+                detail: 'مظروف الإيجار بيتلم كل يوم شغل، ومتابعة يومية لحد 31/12.',
+            },
+            {
+                id: 'five-offers',
+                name: 'خمس عروض بسعر 90 لـ120 جنيه',
+                status: 'approve',
+                detail: 'الخمس عروض اتبعتتلك بمكسب كل واحد، مستني اعتمادك.',
+            },
+            {
+                id: 'drawer',
+                name: 'مبلغ الدرج دلوقتي',
+                status: 'approve',
+                detail: 'الرقم محسوب وجاهز، ومحتاج موافقتك أظبط مدى الجمع في الشيت.',
+            },
+            {
+                id: 'hot-choc-poster',
+                name: 'بوستر هوت شوكلت بنفس ستايل البليلة',
+                status: 'you',
+                detail: 'بعتتلك نسختين بخط اسم جديد، تختار واحدة.',
+            },
+            {
+                id: 'bleela-poster',
+                name: 'بوستر البليلة ومقاس البورد',
+                status: 'you',
+                detail: 'التصميم معتمد وملفات الطباعة جاهزة. مستنيين سعر الكوباية والمقاس النهائي للبورد.',
+            },
+            {
+                id: 'two-posters',
+                name: 'بوسترين: مشروبات الشتا وفطار بالكوكي',
+                status: 'you',
+                detail: 'بوستر الشتا خلص وبعتتلك نسختين A وB. بوستر الفطار لسه ما اتعملش.',
+            },
+            {
+                id: 'inventory',
+                name: 'جرد ديسمبر والتقرير المالي',
+                status: 'you',
+                detail: 'مستني منك ملف الجرد (جرد ١٢) كمستند على واتساب.',
+            },
+            {
+                id: 'consumed',
+                name: 'المستهلك من مبيعات ديسمبر',
+                status: 'you',
+                detail: 'مستني مبيعات ديسمبر عشان أحسب المستهلك وأملأ الجرد.',
+            },
+            {
+                id: 'material-prices',
+                name: 'أسعار الخامات',
+                status: 'you',
+                detail: '22 سعر محتاجين كلمتك. هبعتلك أهمهم في قايمة قصيرة: بن، لبن، كرواسون، كاكاو.',
+            },
+            {
+                id: 'cost-26',
+                name: 'تكاليف 26 صنف',
+                status: 'you',
+                detail: 'مستني أسعار الصوصات والبيستو، والباقي هيتكلف ومكسب كل صنف يتقالك.',
+            },
+            {
+                id: 'croissant',
+                name: 'مقادير الكرواسون الستة',
+                status: 'you',
+                detail: 'مستني أنواع الجبنة في ميكس تشيز. الجرامات بتيجي مع الطلبيات.',
+            },
+            {
+                id: 'daily-app',
+                name: 'تطبيق المبيعات والمصاريف اليومي',
+                status: 'you',
+                detail: 'متوصل بالشيت وشغال. مستني 3 إجابات للجرد: التحلية بالجرام، وزن عود القرفة، ومقادير الوافل والبان كيك والكرواسون.',
+            },
+            {
+                id: 'mini-figures',
+                name: 'أربع صور ميني فيجر',
+                status: 'you',
+                detail: 'تلات صور معتمدين. الرابعة مستنية صورة حقيقية منك بتصب لبن في كوباية على البار.',
+            },
+            {
+                id: 'remotion',
+                name: 'ريل ريموشن لتيك توك',
+                status: 'you',
+                detail: 'رفضت النسخة الأولى لأن القصة كانت من دماغي. مستني الفكرة منك.',
+            },
+            {
+                id: 'maps',
+                name: 'مكان شوت على جوجل ماب',
+                status: 'parked',
+                detail: 'الليستنج اتعدل في نوفمبر والبند واقف. محتاج قرار: نكمل تعديلات ولا نقفله.',
+            },
+            {
+                id: 'ig-growth',
+                name: 'إنستجرام شوت، النمو والجمهور',
+                status: 'parked',
+                detail: 'آخر خطوة كانت فحص مكان التاج على إنستجرام. البند واقف ومحتاج قرار.',
+            },
+            {
+                id: 'reel1',
+                name: 'ريل 1 (تارو بوبا + وافل) بجودة كاملة',
+                status: 'parked',
+                detail: 'مستني فيديو الأيفون الأصلي من صاحبك كمستند، والبند واقف لحد ما ييجي.',
+            },
+            {
+                id: 'acrylic-box',
+                name: 'علبة أكريليك بكالون للكرواسون والكوكيز',
+                status: 'parked',
+                detail: 'المواصفات والشكل اتجمعوا. محتاجين صنايعي وسعر.',
+            },
+            {
+                id: 'americano-poster',
+                name: 'بوستر الأمريكانو البارد (عسل، عادي، برتقال)',
+                status: 'parked',
+                detail: 'واقف من 30 نوفمبر.',
+            },
+            {
+                id: 'database',
+                name: 'داتابيز شوت الكاملة',
+                status: 'parked',
+                detail: 'النسخة التانية اتحدثت 29 نوفمبر بالإيجار والكهرباء واللبن والبوبا اللي أكدتهم.',
+            },
+            {
+                id: 'content-system',
+                name: 'نظام المحتوى: سجل وخطة وتقرير أسبوعي',
+                status: 'parked',
+                detail: 'الريلز والبوستات بتتعمل، لكن سجل المنشور والخطة والتقرير الأسبوعي لسه ما اتعملوش.',
+            },
+            {
+                id: 'posting-plan',
+                name: 'خطة النشر لكل الحسابات',
+                status: 'parked',
+                detail: 'الخطة اتعملت ومحدش راجعها.',
+            },
+            {
+                id: 'page-review',
+                name: 'مراجعة صفحة شوت وفكرة تفرحك',
+                status: 'parked',
+                detail: 'واقف من 29 نوفمبر.',
+            },
+            {
+                id: 'revenue-trial',
+                name: 'تجربة تزويد الدخل',
+                status: 'parked',
+                detail: 'الاقتراح جاهز ومحدش راجعه.',
+            },
+            {
+                id: 'food-trial',
+                name: 'تجربة الأكل الصغيرة',
+                status: 'done',
+                detail: 'الكوكيز هي اللي اختبرناها، وبتتباع بـ15 جنيه. البند محتاج نقفله من القايمة.',
+            },
+        ],
+    },
+    {
+        label: 'يوتيوب، قهوة تيمو',
+        items: [
+            {
+                id: 'ep8',
+                name: 'حلقة 8: المية وحرارتها',
+                status: 'active',
+                detail: 'السكريبت معتمد والصوت جاهز، والفيديو بيتركب دلوقتي.',
+            },
+            {
+                id: 'weekly-long',
+                name: 'الفيديو الطويل الأسبوعي (5 أخطاء)',
+                status: 'active',
+                detail: 'السكريبت معتمد وإنتاجه شغال، والتقرير بييجي الصبح.',
+            },
+            {
+                id: 'ai-earning',
+                name: 'قواعد الأرباح من فيديوهات الـAI',
+                status: 'parked',
+                detail: 'محتاج إجابة من المصادر الرسمية عن شروط الأرباح وإثبات الملكية.',
+            },
+        ],
+    },
+    {
+        label: 'حسابات وإكسسوارات',
+        items: [
+            {
+                id: 'copilot',
+                name: 'GitHub Copilot على لابتوب كالي',
+                status: 'you',
+                detail: 'تنزيل البرنامج وقف على 1% على الداتا. هتكمل التحميل على الواي فاي في البيت.',
+            },
+            {
+                id: 'wavespeed',
+                name: 'حذف حسابات WaveSpeed',
+                status: 'outside',
+                detail: 'الطلب اتبعت 12 ديسمبر ومفيش رد لحد دلوقتي. وصول جوجل اتلغى من الحسابين.',
+            },
+            {
+                id: 'muse',
+                name: 'حساب Muse AI على إيميل شوت',
+                status: 'parked',
+                detail: 'لسه ما اتعملش، ومحتاج نرجعله.',
+            },
+            {
+                id: 'laptop-agent',
+                name: 'وكيل تيمو على اللابتوب',
+                status: 'parked',
+                detail: 'اشتغل بس بيرجع رد فاضي. واقف لحد ما ترجع البيت.',
+            },
+            {
+                id: 'gmail-cleanup',
+                name: 'تنظيف الجيميل، المساحة والاشتراكات',
+                status: 'parked',
+                detail: 'التحليل اتعمل والبند واقف من 27 نوفمبر.',
+            },
+            {
+                id: 'gmail-link',
+                name: 'ربط الإيميل الشخصي',
+                status: 'done',
+                detail: 'الإيميل رجع متوصل وشغال. البند محتاج نقفله من القايمة.',
+            },
+        ],
+    },
+    {
+        label: 'شغل تاني',
+        items: [
+            {
+                id: 'yousef-expense',
+                name: 'حذف مصروف يوسف بلاطة 200 من برنامج مشروع مجهول',
+                status: 'you',
+                detail: 'خطوات المسح من جوه البرنامج اتبعتتلك. مستني تأكيدك إنك مسحته.',
+            },
+            {
+                id: 'kofora',
+                name: 'موقع كوفورا',
+                status: 'parked',
+                detail: 'الموقع اتعمل كنموذج ومحدش شافه. واقف من 27 نوفمبر.',
+            },
+            {
+                id: 'masrofy',
+                name: 'تطبيق مصاريفي',
+                status: 'done',
+                detail: 'التطبيق اتعمل وبيستخدمه. البند محتاج نقفله من القايمة.',
+            },
+            {
+                id: 'call-history',
+                name: 'تاريخ المكالمات اللي اختفى',
+                status: 'parked',
+                detail: 'وقفنا لما زهقت، ومفيش سبب اتلقى.',
+            },
+        ],
+    },
+];
+var LS_DATA = 'shaghnaapp.data.v1';
+var LS_DONE = 'shaghnaapp.done.v1';
+var LS_EDITS = 'shaghnaapp.edits.v1';
+var LS_ADDED = 'shaghnaapp.added.v1';
+var OLD_DONE = 'shaghna.done.v1';
+
+function readJSON(k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+var stored = readJSON(LS_DATA);
+var data = (stored && stored.version && stored.version !== DATA_VERSION && stored.sections)
+  ? stored : { version: DATA_VERSION, sections: sections };
+
+var doneList = readJSON(LS_DONE);
+if (!doneList) { doneList = readJSON(OLD_DONE) || []; writeJSON(LS_DONE, doneList); }
+if (!Array.isArray(doneList)) doneList = [];
+
+var edits = readJSON(LS_EDITS) || {};
+var added = readJSON(LS_ADDED) || [];
+if (!Array.isArray(added)) added = [];
+
+var view = 'open';
+var current = 'all';
+var filters = [
+  { key: 'all', label: 'الكل' },
+  { key: 'you', label: 'مستني منك', match: ['you', 'approve'] },
+  { key: 'outside', label: 'مستني برّه', match: ['outside'] },
+  { key: 'active', label: 'شغال عليه', match: ['active'] },
+  { key: 'parked', label: 'واقف', match: ['parked'] },
+  { key: 'done', label: 'خلص', match: ['done'] }
+];
+var statusOrder = ['active', 'you', 'approve', 'outside', 'parked', 'done'];
+
+function applyEdit(item) {
+  var e = edits[item.id];
+  if (!e) return { id: item.id, name: item.name, detail: item.detail, status: item.status };
+  return {
+    id: item.id,
+    name: (e.name != null && e.name !== '') ? e.name : item.name,
+    detail: (e.detail != null) ? e.detail : item.detail,
+    status: e.status || item.status,
+    edited: true
+  };
+}
+
+function mergedSections() {
+  var secs = data.sections.map(function (s) {
+    return { label: s.label, items: s.items.map(applyEdit) };
+  });
+  added.forEach(function (a) {
+    var target = null;
+    for (var i = 0; i < secs.length; i++) { if (secs[i].label === a.section) { target = secs[i]; } }
+    if (!target && secs.length) target = secs[0];
+    if (target) {
+      target.items.push({ id: a.id, name: a.name, detail: a.detail, status: a.status, added: true });
+    }
+  });
+  return secs;
+}
+
+function allItems() {
+  var out = [];
+  mergedSections().forEach(function (s) { s.items.forEach(function (i) { out.push(i); }); });
+  return out;
+}
+function isDone(id) { return doneList.indexOf(id) > -1; }
+function markDone(id) { if (!isDone(id)) { doneList.push(id); writeJSON(LS_DONE, doneList); } }
+function unmarkDone(id) { var i = doneList.indexOf(id); if (i > -1) { doneList.splice(i, 1); writeJSON(LS_DONE, doneList); } }
+function matchesStatus(item, f) { return f.key === 'all' || f.match.indexOf(item.status) > -1; }
+
+function renderTabs() {
+  var items = allItems();
+  var openCount = items.filter(function (i) { return !isDone(i.id); }).length;
+  document.getElementById('n-open').textContent = openCount;
+  document.getElementById('n-done').textContent = doneList.length;
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (b) {
+    b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === view));
+    b.onclick = function () {
+      if (view === b.getAttribute('data-view')) return;
+      view = b.getAttribute('data-view');
+      renderTabs(); renderChips(); renderList(); window.scrollTo(0, 0);
+    };
+  });
+  document.getElementById('hint').textContent = view === 'open'
+    ? 'دوس على أي بند خلصته، وهيروح لوحده لصفحة «خلصوا». وللتعديل دوس على القلم.'
+    : 'كل اللي خلصتوه. دوس على أي بند يرجعه تاني للشغل.';
+}
+
+function renderChips() {
+  var box = document.getElementById('chips');
+  box.innerHTML = '';
+  var topAdd = document.getElementById('addTop');
+  if (topAdd) topAdd.classList.toggle('hidden', view !== 'open');
+  if (view !== 'open') { box.classList.add('hidden'); return; }
+  box.classList.remove('hidden');
+  var items = allItems().filter(function (i) { return !isDone(i.id); });
+  filters.forEach(function (f) {
+    var n = items.filter(function (i) { return matchesStatus(i, f); }).length;
+    var b = document.createElement('button');
+    b.className = 'chip';
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(current === f.key));
+    b.textContent = f.label + ' ' + n;
+    b.onclick = function () { current = f.key; renderChips(); renderList(); window.scrollTo(0, 0); };
+    box.appendChild(b);
+  });
+}
+
+var PENCIL = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10a2.83 2.83 0 0 0-4-4L4 16v4z"></path></svg>';
+
+function card(item, items, inDoneView) {
+  var el = document.createElement('div');
+  el.className = 'item';
+  el.setAttribute('data-id', item.id);
+  el.setAttribute('role', 'button');
+  el.tabIndex = 0;
+  el.innerHTML = '<div class="top"><span class="num"></span><span class="status"></span></div><h2></h2><p class="detail"></p>';
+  var top = el.querySelector('.top');
+  el.querySelector('.num').textContent = String(items.indexOf(item) + 1);
+  var st = el.querySelector('.status');
+  st.className = 'status is-' + item.status;
+  st.textContent = statusLabel[item.status];
+  if (item.added) {
+    var m1 = document.createElement('span'); m1.className = 'mine'; m1.textContent = 'زوّدته'; top.appendChild(m1);
+  } else if (item.edited) {
+    var m2 = document.createElement('span'); m2.className = 'mine'; m2.textContent = 'معدّل'; top.appendChild(m2);
+  }
+  if (inDoneView) {
+    var tag = document.createElement('span');
+    tag.className = 'donetag';
+    tag.textContent = 'خلصته';
+    top.appendChild(tag);
+  }
+  var editBtn = document.createElement('button');
+  editBtn.className = 'editbtn';
+  editBtn.type = 'button';
+  editBtn.setAttribute('aria-label', 'عدّل البند');
+  editBtn.innerHTML = PENCIL;
+  editBtn.onclick = function (ev) { ev.stopPropagation(); openEditor(item); };
+  top.appendChild(editBtn);
+  el.querySelector('h2').textContent = item.name;
+  el.querySelector('.detail').textContent = item.detail;
+  el.onclick = function () {
+    if (inDoneView) { unmarkDone(item.id); } else { markDone(item.id); }
+    renderTabs(); renderChips(); renderList();
+  };
+  el.onkeydown = function (ev) {
+    if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); el.click(); }
+  };
+  return el;
+}
+
+function renderList() {
+  var list = document.getElementById('list');
+  var items = allItems();
+  list.innerHTML = '';
+  var shown;
+  if (view === 'done') {
+    shown = items.filter(function (i) { return isDone(i.id); });
+    shown.sort(function (a, b) { return doneList.indexOf(b.id) - doneList.indexOf(a.id); });
+    if (!shown.length) {
+      list.innerHTML = '<p class="empty">لسه مفيش حاجة معلمة «خلصت».<br>روح لصفحة «الشغل» ودوس على اللي خلصتوه.</p>';
+      return;
+    }
+    shown.forEach(function (item) { list.appendChild(card(item, items, true)); });
+    return;
+  }
+  var f = filters.filter(function (x) { return x.key === current; })[0];
+  shown = items.filter(function (i) { return !isDone(i.id) && matchesStatus(i, f); });
+  if (!shown.length) {
+    list.innerHTML = '<p class="empty">مفيش حاجة هنا دلوقتي.</p>';
+  } else {
+    shown.forEach(function (item) { list.appendChild(card(item, items, false)); });
+  }
+  var add = document.createElement('button');
+  add.className = 'addbtn';
+  add.type = 'button';
+  add.textContent = '+ بند جديد';
+  add.onclick = function () { openEditor(null); };
+  list.appendChild(add);
+}
+
+/* ---------- editor ---------- */
+var editing = null;      // item being edited, or null for a new item
+var pickedStatus = 'active';
+
+function fillSectionOptions() {
+  var sel = document.getElementById('fSection');
+  sel.innerHTML = '';
+  data.sections.forEach(function (s) {
+    var o = document.createElement('option');
+    o.value = s.label; o.textContent = s.label;
+    sel.appendChild(o);
+  });
+}
+
+function paintStatusChoices() {
+  var box = document.getElementById('fStatus');
+  box.innerHTML = '';
+  statusOrder.forEach(function (k) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = statusLabel[k];
+    b.setAttribute('aria-pressed', String(pickedStatus === k));
+    b.onclick = function () { pickedStatus = k; paintStatusChoices(); };
+    box.appendChild(b);
+  });
+}
+
+function openEditor(item) {
+  editing = item;
+  document.getElementById('fErr').textContent = '';
+  var isNew = !item;
+  document.getElementById('sheetTitle').textContent = isNew ? 'بند جديد' : 'تعديل البند';
+  document.getElementById('secField').hidden = !isNew;
+  if (isNew) {
+    fillSectionOptions();
+    var first = data.sections.length ? data.sections[0].label : '';
+    document.getElementById('fSection').value = first;
+    pickedStatus = 'active';
+    document.getElementById('fName').value = '';
+    document.getElementById('fDetail').value = '';
+  } else {
+    pickedStatus = item.status;
+    document.getElementById('fName').value = item.name;
+    document.getElementById('fDetail').value = item.detail;
+  }
+  paintStatusChoices();
+  var extra = document.getElementById('fExtra');
+  if (item && item.added) {
+    extra.hidden = false;
+    extra.textContent = 'امسح البند ده';
+    extra.onclick = function () {
+      added = added.filter(function (a) { return a.id !== item.id; });
+      writeJSON(LS_ADDED, added);
+      closeEditor();
+      renderAll();
+    };
+  } else if (item && edits[item.id]) {
+    extra.hidden = false;
+    extra.textContent = 'رجّع النص الأصلي';
+    extra.onclick = function () {
+      delete edits[item.id];
+      writeJSON(LS_EDITS, edits);
+      closeEditor();
+      renderAll();
+    };
+  } else {
+    extra.hidden = true;
+    extra.onclick = null;
+  }
+  document.getElementById('sheet').hidden = false;
+}
+
+function closeEditor() {
+  document.getElementById('sheet').hidden = true;
+  editing = null;
+}
+
+function saveEditor() {
+  var savedId = editing ? editing.id : null;
+  var name = document.getElementById('fName').value.trim();
+  var detail = document.getElementById('fDetail').value.trim();
+  var err = document.getElementById('fErr');
+  if (!name) { err.textContent = 'اكتب اسم البند الأول.'; return; }
+  if (editing && editing.added) {
+    for (var i = 0; i < added.length; i++) {
+      if (added[i].id === editing.id) {
+        added[i].name = name; added[i].detail = detail; added[i].status = pickedStatus;
+        added[i].section = document.getElementById('fSection').value || added[i].section;
+      }
+    }
+    writeJSON(LS_ADDED, added);
+  } else if (editing) {
+    edits[editing.id] = { name: name, detail: detail, status: pickedStatus };
+    writeJSON(LS_EDITS, edits);
+  } else {
+    var section = document.getElementById('fSection').value || (data.sections[0] && data.sections[0].label) || 'شوت';
+    savedId = 'local-' + Date.now();
+    added.push({
+      id: savedId,
+      section: section,
+      name: name,
+      detail: detail,
+      status: pickedStatus
+    });
+    writeJSON(LS_ADDED, added);
+  }
+  closeEditor();
+  renderAll();
+  var saved = document.querySelector('[data-id="' + savedId + '"]');
+  if (saved) {
+    saved.classList.add('flash');
+    try { saved.scrollIntoView({ block: 'center' }); } catch (e) { saved.scrollIntoView(); }
+  }
+}
+
+function renderAll() { renderTabs(); renderChips(); renderList(); }
+
+document.getElementById('fSave').onclick = saveEditor;
+document.getElementById('fCancel').onclick = closeEditor;
+document.getElementById('sheet').addEventListener('click', function (ev) {
+  if (ev.target && ev.target.id === 'sheet') closeEditor();
+});
+
+function refresh() {
+  fetch('data.json?ts=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (!j || !j.version || !j.sections) return;
+      if (j.version === data.version) return;
+      data = { version: j.version, sections: j.sections };
+      writeJSON(LS_DATA, data);
+      renderAll();
+    })
+    .catch(function () {});
+}
+
+(function () {
+  var topAdd = document.getElementById('addTop');
+  if (topAdd) topAdd.onclick = function () { openEditor(null); };
+})();
+
+renderAll();
+if ('serviceWorker' in navigator) {
+  var hadController = !!navigator.serviceWorker.controller;
+  var reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (!hadController || reloaded) return;
+    reloaded = true;
+    location.reload();
+  });
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+      reg.update().catch(function () {});
+    }).catch(function () {});
+    setTimeout(refresh, 500);
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') refresh();
+  });
+  setInterval(refresh, 300000);
+}
+</script>
+</body>
+</html>
